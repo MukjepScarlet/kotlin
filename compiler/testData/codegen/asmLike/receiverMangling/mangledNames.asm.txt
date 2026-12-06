@@ -116,20 +116,14 @@ final class MangledNamesKt$foo$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/functi
             0 this: LMangledNamesKt$foo$1;
     }
 
-    public final void invoke(Arr p0) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
-            2 a b: I
-            3 b$c: I
-            4 c-d: I
-            5 b$$c--d: I
-            6 a()§&*&^@あ化: I
+            3 a b: I
+            4 b$c: I
+            5 c-d: I
+            6 b$$c--d: I
+            7 a()§&*&^@あ化: I
             0 this: LMangledNamesKt$foo$1;
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LMangledNamesKt$foo$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 

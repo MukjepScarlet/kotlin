@@ -6,5 +6,5 @@ fun foo() {
     val prop by { "OK" }
 }
 
-// METHOD : ObjectInLocalPropertyDelegateKt$foo$prop$2.invoke()Ljava/lang/String;
+// METHOD : ObjectInLocalPropertyDelegateKt$foo$prop$2.invoke()Ljava/lang/Object;
 // VARIABLE : NAME=this TYPE=LObjectInLocalPropertyDelegateKt$foo$prop$2;

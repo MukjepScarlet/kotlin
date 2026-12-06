@@ -651,23 +651,6 @@ internal class BridgeLowering(val context: JvmBackendContext) : ClassLoweringPas
         }
     }
 
-    // some annotations from "kotlin.internal" and "kotlin.jvm" packages can affect types generation, so
-    // they shall not be copied to the bridge methods from targets.
-    val kotlinSpecialTypeAnnotations = setOf(
-        JvmAnnotationNames.ENHANCED_NULLABILITY_ANNOTATION,
-        JvmAnnotationNames.ENHANCED_MUTABILITY_ANNOTATION,
-        JvmSymbols.FLEXIBLE_NULLABILITY_ANNOTATION_FQ_NAME,
-        JvmSymbols.FLEXIBLE_MUTABILITY_ANNOTATION_FQ_NAME,
-        JvmSymbols.FLEXIBLE_VARIANCE_ANNOTATION_FQ_NAME,
-        JvmSymbols.RAW_TYPE_ANNOTATION_FQ_NAME,
-        JvmStandardClassIds.JVM_WILDCARD_ANNOTATION_FQ_NAME,
-        NO_INFER_ANNOTATION_FQ_NAME,
-        EXACT_ANNOTATION_FQ_NAME,
-    )
-
-    fun IrAnnotation.isKotlinSpecialTypeAnnotation() =
-        classId.asSingleFqName() in kotlinSpecialTypeAnnotations
-
     fun IrAnnotation.isThrowsAnnotation() =
         classId.asSingleFqName() == JvmStandardClassIds.THROWS_ANNOTATION_FQ_NAME
 
@@ -760,6 +743,23 @@ internal class BridgeLowering(val context: JvmBackendContext) : ClassLoweringPas
     private val IrFunction.jvmMethod: Method
         get() = context.bridgeLoweringCache.computeJvmMethod(this)
 }
+
+// some annotations from "kotlin.internal" and "kotlin.jvm" packages can affect types generation, so
+// they shall not be copied to the bridge methods from targets.
+private val kotlinSpecialTypeAnnotations = setOf(
+    JvmAnnotationNames.ENHANCED_NULLABILITY_ANNOTATION,
+    JvmAnnotationNames.ENHANCED_MUTABILITY_ANNOTATION,
+    JvmSymbols.FLEXIBLE_NULLABILITY_ANNOTATION_FQ_NAME,
+    JvmSymbols.FLEXIBLE_MUTABILITY_ANNOTATION_FQ_NAME,
+    JvmSymbols.FLEXIBLE_VARIANCE_ANNOTATION_FQ_NAME,
+    JvmSymbols.RAW_TYPE_ANNOTATION_FQ_NAME,
+    JvmStandardClassIds.JVM_WILDCARD_ANNOTATION_FQ_NAME,
+    NO_INFER_ANNOTATION_FQ_NAME,
+    EXACT_ANNOTATION_FQ_NAME,
+)
+
+internal fun IrAnnotation.isKotlinSpecialTypeAnnotation() =
+    classId.asSingleFqName() in kotlinSpecialTypeAnnotations
 
 // Check whether a fake override will resolve to an implementation in class, not an interface.
 private fun IrSimpleFunction.resolvesToClass(): Boolean {

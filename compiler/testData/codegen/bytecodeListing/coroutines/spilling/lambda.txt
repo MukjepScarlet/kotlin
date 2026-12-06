@@ -8,8 +8,7 @@ final class LambdaKt$test$1 {
     field label: int
     inner (anonymous) class LambdaKt$test$1
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -23,8 +22,7 @@ final class LambdaKt$test$10 {
     field label: int
     inner (anonymous) class LambdaKt$test$10
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -37,8 +35,7 @@ final class LambdaKt$test$11 {
     field label: int
     inner (anonymous) class LambdaKt$test$11
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -50,8 +47,7 @@ final class LambdaKt$test$12 {
     field label: int
     inner (anonymous) class LambdaKt$test$12
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -65,8 +61,7 @@ final class LambdaKt$test$13 {
     field label: int
     inner (anonymous) class LambdaKt$test$13
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: java.lang.String, p2: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -80,8 +75,7 @@ final class LambdaKt$test$14 {
     field label: int
     inner (anonymous) class LambdaKt$test$14
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: java.lang.String, p2: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -94,8 +88,7 @@ final class LambdaKt$test$15 {
     field label: int
     inner (anonymous) class LambdaKt$test$15
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: java.lang.String, p2: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -108,8 +101,7 @@ final class LambdaKt$test$16 {
     field label: int
     inner (anonymous) class LambdaKt$test$16
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: java.lang.String, p2: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -123,8 +115,7 @@ final class LambdaKt$test$17 {
     field label: int
     inner (anonymous) class LambdaKt$test$17
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: java.lang.String, p2: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -138,8 +129,7 @@ final class LambdaKt$test$2 {
     field label: int
     inner (anonymous) class LambdaKt$test$2
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -153,8 +143,7 @@ final class LambdaKt$test$3 {
     field label: int
     inner (anonymous) class LambdaKt$test$3
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -167,8 +156,7 @@ final class LambdaKt$test$4 {
     field label: int
     inner (anonymous) class LambdaKt$test$4
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -181,8 +169,7 @@ final class LambdaKt$test$5 {
     field label: int
     inner (anonymous) class LambdaKt$test$5
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -197,8 +184,7 @@ final class LambdaKt$test$6 {
     field label: int
     inner (anonymous) class LambdaKt$test$6
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -213,8 +199,7 @@ final class LambdaKt$test$7 {
     field label: int
     inner (anonymous) class LambdaKt$test$7
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -229,8 +214,7 @@ final class LambdaKt$test$8 {
     field label: int
     inner (anonymous) class LambdaKt$test$8
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 
@@ -244,8 +228,7 @@ final class LambdaKt$test$9 {
     field label: int
     inner (anonymous) class LambdaKt$test$9
     method <init>(p0: kotlin.coroutines.Continuation): void
-    public synthetic bridge method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
-    public final method invoke(p0: long, p1: double, p2: java.lang.String, p3: kotlin.coroutines.Continuation): java.lang.Object
+    public final method invoke(p0: java.lang.Object, p1: java.lang.Object, p2: java.lang.Object, p3: java.lang.Object): java.lang.Object
     public final method invokeSuspend(p0: java.lang.Object): java.lang.Object
 }
 

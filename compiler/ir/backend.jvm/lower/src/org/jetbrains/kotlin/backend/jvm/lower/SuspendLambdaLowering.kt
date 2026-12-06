@@ -34,6 +34,7 @@ import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrGetValue
 import org.jetbrains.kotlin.ir.expressions.IrRichFunctionReference
 import org.jetbrains.kotlin.ir.expressions.IrStatementOrigin
+import org.jetbrains.kotlin.ir.expressions.implicitCastTo
 import org.jetbrains.kotlin.ir.expressions.impl.IrCallImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrErrorExpressionImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetValueImpl
@@ -52,7 +53,6 @@ import org.jetbrains.kotlin.load.java.JavaDescriptorVisibilities
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.resolve.jvm.AsmTypes
-import org.jetbrains.kotlin.utils.addToStdlib.assignFrom
 import org.jetbrains.org.objectweb.asm.Type
 
 private fun IrFunction.capturesCrossinline(): Boolean {
@@ -95,22 +95,29 @@ private fun IrValueParameter.isVisibleToDebugger(): Boolean =
             origin != IrDeclarationOrigin.DESTRUCTURED_OBJECT_PARAMETER
 
 internal abstract class SuspendLoweringUtils(protected val context: JvmBackendContext) {
+    /**
+     * @param eraseTypeParameters if true, the type parameters of the overridden function's class are erased instead of being substituted
+     *   with the type arguments of the corresponding supertype. This makes the JVM signature of the override equal to the signature of the
+     *   overridden function, so no bridge is needed (see KT-25157).
+     */
     protected fun IrClass.addFunctionOverride(
         function: IrSimpleFunction,
         startOffset: Int = UNDEFINED_OFFSET,
         endOffset: Int = UNDEFINED_OFFSET,
+        eraseTypeParameters: Boolean = false,
     ): IrSimpleFunction {
         val overriddenType = superTypes.single { it.classifierOrFail == function.parentAsClass.symbol }
         val typeSubstitution = (overriddenType.classifierOrFail.owner as IrClass).typeParameters
             .map { it.symbol }
             .zip((overriddenType as IrSimpleType).arguments.map { (it as IrTypeProjection).type }) // No star projections in this lowering
             .toMap()
+        fun IrType.substituteOrErase(): IrType = if (eraseTypeParameters) eraseTypeParameters() else substitute(typeSubstitution)
         return addFunction(
-            function.name.asString(), function.returnType.substitute(typeSubstitution),
+            function.name.asString(), function.returnType.substituteOrErase(),
             startOffset = startOffset, endOffset = endOffset
         ).apply {
             overriddenSymbols = listOf(function.symbol)
-            parameters += function.nonDispatchParameters.map { it.copyTo(this, type = it.type.substitute(typeSubstitution)) }
+            parameters += function.nonDispatchParameters.map { it.copyTo(this, type = it.type.substituteOrErase()) }
         }
     }
 
@@ -118,9 +125,10 @@ internal abstract class SuspendLoweringUtils(protected val context: JvmBackendCo
         function: IrSimpleFunction,
         startOffset: Int = UNDEFINED_OFFSET,
         endOffset: Int = UNDEFINED_OFFSET,
+        eraseTypeParameters: Boolean = false,
         makeBody: IrBlockBodyBuilder.(IrFunction) -> Unit
     ): IrSimpleFunction =
-        addFunctionOverride(function, startOffset, endOffset).apply {
+        addFunctionOverride(function, startOffset, endOffset, eraseTypeParameters).apply {
             body = context.createIrBuilder(symbol).irBlockBody { makeBody(this@apply) }
         }
 
@@ -248,10 +256,14 @@ internal class SuspendLambdaLowering(context: JvmBackendContext) : SuspendLoweri
             if (function.capturesCrossinline()) {
                 addInvokeSuspendForInlineLambda(invokeSuspend)
             }
+            // Keep the specialized signature of `invoke` (and the bridge) if it mentions type parameters, see KT-25157.
+            val eraseInvokeSignature = functionNType.arguments.none { it is IrTypeProjection && it.type.containsTypeParameters() }
             if (createToOverride != null) {
-                addInvokeCallingCreate(addCreate(constructor, createToOverride, parametersFields), invokeSuspend, invokeToOverride)
+                addInvokeCallingCreate(
+                    addCreate(constructor, createToOverride, parametersFields), invokeSuspend, invokeToOverride, eraseInvokeSignature
+                )
             } else {
-                addInvokeCallingConstructor(constructor, invokeSuspend, invokeToOverride, parametersFields)
+                addInvokeCallingConstructor(constructor, invokeSuspend, invokeToOverride, parametersFields, eraseInvokeSignature)
             }
 
             this.metadata = function.metadata
@@ -335,14 +347,19 @@ internal class SuspendLambdaLowering(context: JvmBackendContext) : SuspendLoweri
     //   1) calling `create`
     //   2) starting newly created coroutine by calling `invokeSuspend`.
     // Thus, it creates a clone of suspend lambda and starts it.
-    // TODO: fix the generic signature -- type parameters of FunctionN should be substituted
+    // Unless its specialized signature mentions type parameters, `invoke` is generated with the erased signature of `FunctionN.invoke`,
+    // since it only passes its arguments further to `create` or the constructor, so that no bridge to a "specialized" `invoke`
+    // is generated (KT-25157).
     private fun IrClass.addInvokeCallingCreate(
         create: IrFunction,
         invokeSuspend: IrSimpleFunction,
-        invokeToOverride: IrSimpleFunctionSymbol
-    ) = addFunctionOverride(invokeToOverride.owner) { function ->
+        invokeToOverride: IrSimpleFunctionSymbol,
+        eraseSignature: Boolean,
+    ) = addFunctionOverride(invokeToOverride.owner, eraseTypeParameters = eraseSignature) { function ->
         val newlyCreatedObject = irCall(create).also { createCall ->
-            createCall.arguments.assignFrom(function.parameters, ::irGet)
+            for ([parameter, createParameter] in function.parameters.zip(create.parameters)) {
+                createCall.arguments[createParameter] = irGet(parameter).implicitCastIfNeeded(createParameter.type)
+            }
         }
         +irReturn(callInvokeSuspend(invokeSuspend, irImplicitCast(newlyCreatedObject, defaultType)))
     }
@@ -353,8 +370,9 @@ internal class SuspendLambdaLowering(context: JvmBackendContext) : SuspendLoweri
         constructor: IrFunction,
         invokeSuspend: IrSimpleFunction,
         invokeToOverride: IrSimpleFunctionSymbol,
-        fieldsForUnbound: List<ParameterInfo>
-    ) = addFunctionOverride(invokeToOverride.owner) { function ->
+        fieldsForUnbound: List<ParameterInfo>,
+        eraseSignature: Boolean,
+    ) = addFunctionOverride(invokeToOverride.owner, eraseTypeParameters = eraseSignature) { function ->
         +irReturn(callInvokeSuspend(invokeSuspend, cloneLambda(function, constructor, fieldsForUnbound)))
     }
 
@@ -376,7 +394,7 @@ internal class SuspendLambdaLowering(context: JvmBackendContext) : SuspendLoweri
             for (typeParameter in constructor.parentAsClass.typeParameters) {
                 it.typeArguments[typeParameter.index] = typeParameter.defaultType
             }
-            it.arguments[0] = irGet(nonDispatchParameters.last())
+            it.arguments[0] = irGet(nonDispatchParameters.last()).implicitCastIfNeeded(constructor.parameters[0].type)
         }
         if (fieldsForUnbound.none { it.isUsed }) {
             return constructorCall
@@ -384,11 +402,18 @@ internal class SuspendLambdaLowering(context: JvmBackendContext) : SuspendLoweri
         val result = irTemporary(constructorCall, "result")
         for ([index, field] in fieldsForUnbound.withIndex()) {
             if (field.isUsed) {
-                +irSetField(irGet(result), field.field!!, irGet(nonDispatchParameters[index]).coerceToUnboxedIfNeeded(field))
+                // Inline class values are passed boxed and are unboxed by `coerceToUnboxedIfNeeded`.
+                val value = irGet(nonDispatchParameters[index]).let {
+                    if (field.boxedType.isInlineClassType()) it else it.implicitCastIfNeeded(field.boxedType)
+                }
+                +irSetField(irGet(result), field.field!!, value.coerceToUnboxedIfNeeded(field))
             }
         }
         return irGet(result)
     }
+
+    private fun IrExpression.implicitCastIfNeeded(type: IrType): IrExpression =
+        if (this.type == type) this else implicitCastTo(type)
 
     private fun IrExpression.coerceToUnboxedIfNeeded(field: ParameterInfo): IrExpression =
         if (!field.boxedType.isInlineClassType()) this

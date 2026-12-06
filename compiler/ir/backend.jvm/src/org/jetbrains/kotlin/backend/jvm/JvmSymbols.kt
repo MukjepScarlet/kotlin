@@ -148,6 +148,14 @@ class JvmSymbols(
             addValueParameter("value", irBuiltIns.anyNType)
             addValueParameter("expression", irBuiltIns.stringType)
         }
+        klass.addFunction("checkNotNullParameter", irBuiltIns.unitType, isStatic = true).apply {
+            addValueParameter("value", irBuiltIns.anyNType)
+            addValueParameter("paramName", irBuiltIns.stringType)
+        }
+        klass.addFunction("checkParameterIsNotNull", irBuiltIns.unitType, isStatic = true).apply {
+            addValueParameter("value", irBuiltIns.anyNType)
+            addValueParameter("paramName", irBuiltIns.stringType)
+        }
         klass.addFunction("stringPlus", irBuiltIns.stringType, isStatic = true).apply {
             addValueParameter("self", irBuiltIns.stringType.makeNullable())
             addValueParameter("other", irBuiltIns.anyNType)
@@ -185,6 +193,12 @@ class JvmSymbols(
 
     val checkNotNullExpressionValue: IrSimpleFunctionSymbol =
         intrinsicsClass.functions.single { it.owner.name.asString() == "checkNotNullExpressionValue" }
+
+    val checkNotNullParameter: IrSimpleFunctionSymbol =
+        intrinsicsClass.functions.single { it.owner.name.asString() == "checkNotNullParameter" }
+
+    val checkParameterIsNotNull: IrSimpleFunctionSymbol =
+        intrinsicsClass.functions.single { it.owner.name.asString() == "checkParameterIsNotNull" }
 
     val checkNotNull: IrSimpleFunctionSymbol =
         intrinsicsClass.owner.functions.single {

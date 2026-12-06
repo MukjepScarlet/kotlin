@@ -4,8 +4,7 @@ synthetic final class A$testDefaultArguments$1 {
     enclosing method A.testDefaultArguments()V
     inner (anonymous) class A$testDefaultArguments$1
     method <init>(p0: java.lang.Object): void
-    public synthetic bridge method invoke(): java.lang.Object
-    public final method invoke(): java.lang.String
+    public final method invoke(): java.lang.Object
 }
 
 @kotlin.Metadata

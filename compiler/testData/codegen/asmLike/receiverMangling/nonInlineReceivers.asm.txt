@@ -13,16 +13,10 @@ final class NonInlineReceiversKt$foo$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/
             3 $count: I
     }
 
-    public final void invoke(long $this$block) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
+            2 $this$block: J
             0 this: LNonInlineReceiversKt$foo$1;
-            1 $this$block: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LNonInlineReceiversKt$foo$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 

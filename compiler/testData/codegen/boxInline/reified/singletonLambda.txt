@@ -6,8 +6,7 @@ public final class _2Kt$box$$inlined$foo$1 {
     inner (anonymous) class _2Kt$box$$inlined$foo$1
     static method <clinit>(): void
     public method <init>(): void
-    public synthetic bridge method invoke(): java.lang.Object
-    public final method invoke(): java.lang.String
+    public final method invoke(): java.lang.Object
 }
 
 @kotlin.Metadata
@@ -24,8 +23,7 @@ public final class test/_1Kt$foo$x$1 {
     inner (anonymous) class test/_1Kt$foo$x$1
     static method <clinit>(): void
     public method <init>(): void
-    public synthetic bridge method invoke(): java.lang.Object
-    public final method invoke(): java.lang.String
+    public final method invoke(): java.lang.Object
 }
 
 @kotlin.Metadata

@@ -23,5 +23,6 @@ fun box(): String {
 
 // @MangledSamWrappersKt$box$b$1.class:
 // 0 public final invoke-ZsE1S_E-ZsE1S_E\(Ljava/lang/String;\)Ljava/lang/String;
-// 1 public final invoke-ZsE1S_E\(Ljava/lang/String;\)Ljava/lang/String;
-// 1 public synthetic bridge invoke\(Ljava/lang/Object;\)Ljava/lang/Object;
+// 0 public final invoke-ZsE1S_E\(Ljava/lang/String;\)Ljava/lang/String;
+// 0 public synthetic bridge invoke\(Ljava/lang/Object;\)Ljava/lang/Object;
+// 1 public final invoke\(Ljava/lang/Object;\)Ljava/lang/Object;

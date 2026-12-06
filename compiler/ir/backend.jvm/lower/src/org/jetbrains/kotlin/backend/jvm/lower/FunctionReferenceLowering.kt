@@ -29,8 +29,10 @@ import org.jetbrains.kotlin.ir.expressions.impl.*
 import org.jetbrains.kotlin.ir.irAttribute
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.IrFunctionSymbol
+import org.jetbrains.kotlin.ir.symbols.IrTypeParameterSymbol
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.ir.util.isNullable
 import org.jetbrains.kotlin.ir.visitors.transformChildrenVoid
 import org.jetbrains.kotlin.name.JvmStandardClassIds.JVM_SERIALIZABLE_LAMBDA_ANNOTATION_FQ_NAME
 import org.jetbrains.kotlin.name.Name
@@ -40,6 +42,17 @@ import org.jetbrains.kotlin.utils.addToStdlib.applyIf
 import org.jetbrains.kotlin.utils.addToStdlib.assignFrom
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
+
+internal fun IrType.containsTypeParameters(): Boolean =
+    this is IrSimpleType && (classifier is IrTypeParameterSymbol || arguments.any { it is IrTypeProjection && it.type.containsTypeParameters() })
+
+/**
+ * Whether the signature of [function] (its return type and its parameters, except the first [boundParametersCount] ones,
+ * which are bound and not a part of the `invoke` signature) mentions any type parameters.
+ */
+internal fun hasTypeParametersInSignature(function: IrFunction, boundParametersCount: Int = 0): Boolean =
+    function.returnType.containsTypeParameters() ||
+            function.parameters.drop(boundParametersCount).any { it.type.containsTypeParameters() }
 
 private sealed class BoundValue {
     class StoredInVariable(val symbol: IrVariable) : BoundValue()
@@ -479,10 +492,19 @@ internal class FunctionReferenceLowering(private val context: JvmBackendContext)
             val superFunction = irFunctionReference.overriddenFunctionSymbol.owner
             val invokeFunction = irFunctionReference.invokeFunction
             val isLambda = irFunctionReference.origin.isLambda
+            // Use the erased signature of the overridden function (e.g. `invoke(Ljava/lang/Object;)Ljava/lang/Object;` for `FunctionN`),
+            // so that BridgeLowering doesn't have to generate a synthetic bridge delegating to a "specialized" `invoke` (KT-25157).
+            // Parameters and the return value are cast to the specialized types inside the body.
+            // If the specialized signature mentions type parameters, keep it (and the bridge), since its generic signature
+            // is observable via reflection (e.g. `javaClass.getMethod("invoke").genericReturnType`).
+            val eraseSignature = !hasTypeParametersInSignature(invokeFunction, irFunctionReference.boundValues.size)
+            val invokeReturnType =
+                if (eraseSignature) superFunction.returnType.eraseTypeParameters().withTypeAnnotationsFrom(invokeFunction.returnType)
+                else invokeFunction.returnType
             return functionReferenceClass.addFunction {
                 setSourceRange(if (isLambda) invokeFunction else irFunctionReference)
                 name = superFunction.name
-                returnType = invokeFunction.returnType
+                returnType = invokeReturnType
                 isOperator = superFunction.isOperator
                 isSuspend = superFunction.isSuspend
             }.apply {
@@ -503,7 +525,7 @@ internal class FunctionReferenceLowering(private val context: JvmBackendContext)
                         endOffset = if (isLambda) oldParameter.endOffset else UNDEFINED_OFFSET,
                         name = oldParameter.name,
                         origin = oldParameter.origin,
-                        type = oldParameter.type,
+                        type = if (eraseSignature) erasedParameterType(superParameter.type, oldParameter.type) else oldParameter.type,
                         defaultValue = null,
                     ).apply { copyAnnotationsFrom(oldParameter) }
                 }
@@ -543,7 +565,7 @@ internal class FunctionReferenceLowering(private val context: JvmBackendContext)
                         for ([index, parameter] in nonDispatchParameters.withIndex()) {
                             val invokeParameter = invokeFunction.parameters[index + boundValues.size]
                             if (parameter.type != invokeParameter.type) {
-                                put(invokeParameter, irTemporary(irGet(parameter).implicitCastTo(invokeParameter.type)))
+                                put(invokeParameter, castErasedParameter(parameter, invokeParameter, isLambda))
                             } else {
                                 put(invokeParameter, parameter)
                             }
@@ -553,6 +575,11 @@ internal class FunctionReferenceLowering(private val context: JvmBackendContext)
                         override fun visitReturn(expression: IrReturn): IrExpression {
                             if (expression.returnTargetSymbol == invokeFunction.symbol) {
                                 expression.returnTargetSymbol = this@apply.symbol
+                                if (invokeReturnType != invokeFunction.returnType) {
+                                    expression.transformChildrenVoid(this)
+                                    expression.value = expression.value.implicitCastTo(invokeReturnType)
+                                    return expression
+                                }
                             }
                             return super.visitReturn(expression)
                         }
@@ -564,13 +591,73 @@ internal class FunctionReferenceLowering(private val context: JvmBackendContext)
                         }
                     }, null)
                     when (transformedBody) {
+                        // If the body of a Unit-returning lambda completes normally, codegen materializes `Unit` as the result of the
+                        // erased `invoke`, and generates the line number of the closing brace, as for void-returning functions.
                         is IrBlockBody -> +transformedBody.statements
-                        is IrExpressionBody -> +irReturn(transformedBody.expression)
+                        is IrExpressionBody -> +irReturn(transformedBody.expression.implicitCastTo(invokeReturnType))
                         else -> error("Unexpected body type: ${transformedBody::class.simpleName}")
                     }
                 }
             }
         }
+
+        /**
+         * Casts an erased parameter of the generated `invoke` to the type of the corresponding parameter of the original function.
+         *
+         * Since the erased parameter is (usually) nullable, codegen won't generate the parameter nullability assertion for it.
+         * To preserve the behavior of the "specialized" `invoke`, generate the assertion explicitly, with the same message.
+         * Primitive and inline class values are unboxed by the cast, which throws NPE on null, exactly as the bridge did before.
+         *
+         * For lambdas, the cast value is stored in a variable that has the name of the original parameter and is visible
+         * in the local variable table, so that the debugger shows the parameter with its declared type,
+         * while the erased parameter itself is hidden.
+         */
+        private fun IrBlockBodyBuilder.castErasedParameter(
+            parameter: IrValueParameter,
+            invokeParameter: IrValueParameter,
+            isLambda: Boolean,
+        ): IrValueDeclaration {
+            val jvmContext = this@FunctionReferenceLowering.context
+            val noOffsets = jvmContext.createIrBuilder(scope.scopeOwnerSymbol)
+            if (needsParameterNullabilityAssertion(parameter.type, invokeParameter.type)) {
+                +noOffsets.irCall(
+                    if (jvmContext.config.unifiedNullChecks) jvmContext.symbols.checkNotNullParameter
+                    else jvmContext.symbols.checkParameterIsNotNull
+                ).apply {
+                    arguments[0] = noOffsets.irGet(parameter)
+                    arguments[1] = noOffsets.irString(parameter.name.asString())
+                }
+            }
+            val castValue = noOffsets.irGet(parameter).implicitCastTo(invokeParameter.type)
+            if (!isLambda || parameter.origin.isSynthetic || parameter.origin == IrDeclarationOrigin.UNDERSCORE_PARAMETER ||
+                parameter.origin == IrDeclarationOrigin.DESTRUCTURED_OBJECT_PARAMETER
+            ) {
+                return irTemporary(castValue)
+            }
+            val variable = buildVariable(
+                scope.getLocalDeclarationParent(), UNDEFINED_OFFSET, UNDEFINED_OFFSET, parameter.origin, parameter.name, invokeParameter.type
+            ).apply { initializer = castValue }
+            +variable
+            parameter.origin = IrDeclarationOrigin.IR_TEMPORARY_VARIABLE
+            return variable
+        }
+
+        private fun needsParameterNullabilityAssertion(erasedType: IrType, originalType: IrType): Boolean =
+            !context.config.isParamAssertionsDisabled && erasedType.isNullable() &&
+                    // Values of inline class types are unboxed (and implicitly checked for null) in the same way as in the bridge before.
+                    !originalType.isNullable() && !originalType.isPrimitiveType() && !originalType.isInlineClassType()
+
+        // If the original parameter is nullable, the erased one must be nullable as well, even if the parameter of the overridden
+        // function is not (e.g. a Java SAM method with a `@NonNull T` parameter), so that no nullability assertion is generated for it.
+        private fun erasedParameterType(superParameterType: IrType, originalType: IrType): IrType =
+            superParameterType.eraseTypeParameters()
+                .let { if (originalType.isNullable()) it.makeNullable() else it }
+                .withTypeAnnotationsFrom(originalType)
+
+        // Keep the (user-defined) type annotations of the specialized types on the erased types, as on the bridges before.
+        private fun IrType.withTypeAnnotationsFrom(source: IrType): IrType =
+            if (this == source) this
+            else addAnnotations(source.copyAnnotations { !it.isKotlinSpecialTypeAnnotation() })
 
         private val IrFunction.originalName: Name
             get() = metadata?.name ?: name

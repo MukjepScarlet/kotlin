@@ -18,8 +18,8 @@ fun check(reference: Any, expected: String, message: String) {
 }
 
 fun box(): String {
-    check(A::memberFunction, "[invoke, invoke]", "unbound function reference")
-    check(A()::memberFunction, "[invoke, invoke]", "bound function reference")
+    check(A::memberFunction, "[invoke]", "unbound function reference")
+    check(A()::memberFunction, "[invoke]", "bound function reference")
 
     check(::topLevelProperty, "[get]", "unbound top-level property reference 0")
     check(A::memberProperty, "[get]", "unbound member property reference 1")

@@ -11,5 +11,5 @@ fun box(): String {
 }
 
 // method: FunctionReferenceInvokeKt$box$1::invoke
-// jvm signature:     ()Ljava/lang/String;
+// jvm signature:     ()Ljava/lang/Object;
 // generic signature: null

@@ -12,6 +12,6 @@ fun foo1() {
     }
 }
 
-// METHOD : ItInLambdaKt$foo1$1.invoke(I)V
+// METHOD : ItInLambdaKt$foo1$1.invoke(Ljava/lang/Object;)Ljava/lang/Object;
 // VARIABLE : NAME=it TYPE=I
 // VARIABLE : NAME=this TYPE=LItInLambdaKt$foo1$1;

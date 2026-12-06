@@ -1,9 +1,9 @@
 final class DeepNoinlineWithLabelsKt$foo$1$1$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/functions/Function1 {
+    final long $$this$b1
+
+    final long $$this$b2
+
     final int $count
-
-    final long $this_b1
-
-    final long $this_b2
 
     final java.lang.String $this_foo
 
@@ -13,35 +13,29 @@ final class DeepNoinlineWithLabelsKt$foo$1$1$1 : kotlin/jvm/internal/Lambda, kot
 
     final boolean $z
 
-    void <init>(java.lang.String $receiver, long $this_b1, long p2, boolean $this_b2, boolean p4, boolean $x, int $y) {
+    void <init>(java.lang.String $receiver, long $$this$b1, long p2, boolean $$this$b2, boolean p4, boolean $x, int $y) {
         Local variables:
             0 this: LDeepNoinlineWithLabelsKt$foo$1$1$1;
             1 $receiver: Ljava/lang/String;
-            2 $this_b1: J
-            4 $this_b2: J
+            2 $$this$b1: J
+            4 $$this$b2: J
             6 $x: Z
             7 $y: Z
             8 $z: Z
             9 $count: I
     }
 
-    public final void invoke(long $this$b3) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
+            2 $this$b3: J
             0 this: LDeepNoinlineWithLabelsKt$foo$1$1$1;
-            1 $this$b3: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LDeepNoinlineWithLabelsKt$foo$1$1$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 
 final class DeepNoinlineWithLabelsKt$foo$1$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/functions/Function1 {
-    final int $count
+    final long $$this$b1
 
-    final long $this_b1
+    final int $count
 
     final java.lang.String $this_foo
 
@@ -49,27 +43,21 @@ final class DeepNoinlineWithLabelsKt$foo$1$1 : kotlin/jvm/internal/Lambda, kotli
 
     final boolean $y
 
-    void <init>(java.lang.String $receiver, long $this_b1, boolean p2, boolean $x, int $y) {
+    void <init>(java.lang.String $receiver, long $$this$b1, boolean p2, boolean $x, int $y) {
         Local variables:
             0 this: LDeepNoinlineWithLabelsKt$foo$1$1;
             1 $receiver: Ljava/lang/String;
-            2 $this_b1: J
+            2 $$this$b1: J
             4 $x: Z
             5 $y: Z
             6 $count: I
     }
 
-    public final void invoke(long $this$b2) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
-            3 z: Z
+            2 $this$b2: J
+            4 z: Z
             0 this: LDeepNoinlineWithLabelsKt$foo$1$1;
-            1 $this$b2: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LDeepNoinlineWithLabelsKt$foo$1$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 
@@ -88,17 +76,11 @@ final class DeepNoinlineWithLabelsKt$foo$1 : kotlin/jvm/internal/Lambda, kotlin/
             3 $count: I
     }
 
-    public final void invoke(long $this$b1) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
-            3 y: Z
+            2 $this$b1: J
+            4 y: Z
             0 this: LDeepNoinlineWithLabelsKt$foo$1;
-            1 $this$b1: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LDeepNoinlineWithLabelsKt$foo$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 

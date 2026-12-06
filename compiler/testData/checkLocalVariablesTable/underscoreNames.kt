@@ -22,7 +22,7 @@ fun box() {
     }
 }
 
-// METHOD : UnderscoreNamesKt$box$1.invoke(LA;Ljava/lang/String;I)Ljava/lang/String;
+// METHOD : UnderscoreNamesKt$box$1.invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 // VARIABLE : NAME=_ TYPE=Ljava/lang/String;
 // VARIABLE : NAME=a TYPE=D
 // VARIABLE : NAME=c TYPE=C

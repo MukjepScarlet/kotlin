@@ -31,7 +31,7 @@ suspend fun box() {
 // test.kt:14 invokeSuspend: $result:java.lang.Object=kotlin.Unit, v1:int=1:int, v2:int=2:int, v3:int=3:int
 // test.kt:7 use: x:int=0:int
 // test.kt:15 invokeSuspend: $result:java.lang.Object=kotlin.Unit, v1:int=1:int, v2:int=2:int, v3:int=3:int
-// test.kt:-1 invoke: p1:int=1:int, p2:int=2:int, p3:int=3:int, p4:kotlin.coroutines.Continuation=TestKt$box$1
+// test.kt:-1 invoke: p1:java.lang.Object=java.lang.Integer, p2:java.lang.Object=java.lang.Integer, p3:java.lang.Object=java.lang.Integer, p4:java.lang.Object=TestKt$box$1
 // test.kt:5 combine: a:int=1:int, b:int=2:int, c:int=3:int, block:kotlin.jvm.functions.Function4=TestKt$box$2, $completion:kotlin.coroutines.Continuation=TestKt$box$1
 // test.kt:12 box: $completion:kotlin.coroutines.Continuation=Generated_Box_MainKt$main$1, $continuation:kotlin.coroutines.Continuation=TestKt$box$1, $result:java.lang.Object=null
 // test.kt:17 box: $completion:kotlin.coroutines.Continuation=Generated_Box_MainKt$main$1, $continuation:kotlin.coroutines.Continuation=TestKt$box$1, $result:java.lang.Object=null
@@ -43,7 +43,7 @@ suspend fun box() {
 // test.kt:19 invokeSuspend: $result:java.lang.Object=kotlin.Unit, v1:int=1:int, v2:int=2:int
 // test.kt:7 use: x:int=1:int
 // test.kt:20 invokeSuspend: $result:java.lang.Object=kotlin.Unit, v1:int=1:int, v2:int=2:int
-// test.kt:-1 invoke: p1:int=1:int, p2:int=2:int, p3:int=3:int, p4:kotlin.coroutines.Continuation=TestKt$box$1
+// test.kt:-1 invoke: p1:java.lang.Object=java.lang.Integer, p2:java.lang.Object=java.lang.Integer, p3:java.lang.Object=java.lang.Integer, p4:java.lang.Object=TestKt$box$1
 // test.kt:5 combine: a:int=1:int, b:int=2:int, c:int=3:int, block:kotlin.jvm.functions.Function4=TestKt$box$3, $completion:kotlin.coroutines.Continuation=TestKt$box$1
 // test.kt:17 box: $completion:kotlin.coroutines.Continuation=Generated_Box_MainKt$main$1, $continuation:kotlin.coroutines.Continuation=TestKt$box$1, $result:java.lang.Object=null
 // test.kt:22 box: $completion:kotlin.coroutines.Continuation=Generated_Box_MainKt$main$1, $continuation:kotlin.coroutines.Continuation=TestKt$box$1, $result:java.lang.Object=null

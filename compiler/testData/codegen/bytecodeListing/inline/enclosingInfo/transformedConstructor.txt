@@ -18,8 +18,7 @@ final class _2Kt$box$res$1$1 {
     synthetic final field $captured: java.lang.String
     inner (anonymous) class _2Kt$box$res$1$1
     method <init>(p0: java.lang.String): void
-    public synthetic bridge method invoke(): java.lang.Object
-    public final method invoke(): java.lang.String
+    public final method invoke(): java.lang.Object
 }
 
 @kotlin.Metadata

@@ -8,6 +8,6 @@ fun foo() {
     }
 }
 
-// METHOD : ItInReturnedLambdaKt$foo$bar$1.invoke(I)V
+// METHOD : ItInReturnedLambdaKt$foo$bar$1.invoke(Ljava/lang/Object;)Ljava/lang/Object;
 // VARIABLE : NAME=it TYPE=I
 // VARIABLE : NAME=this TYPE=LItInReturnedLambdaKt$foo$bar$1;

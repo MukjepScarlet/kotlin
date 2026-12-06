@@ -8,7 +8,7 @@ fun box() {
     foo(A("O", 123)) { (x, y) -> x + y }
 }
 
-// METHOD : DestructuringInLambdasKt$box$1.invoke(LA;)Ljava/lang/String;
+// METHOD : DestructuringInLambdasKt$box$1.invoke(Ljava/lang/Object;)Ljava/lang/Object;
 // VARIABLE : NAME=this TYPE=LDestructuringInLambdasKt$box$1;
 // VARIABLE : NAME=x TYPE=Ljava/lang/String;
 // VARIABLE : NAME=y TYPE=I

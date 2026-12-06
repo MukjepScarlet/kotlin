@@ -3,8 +3,7 @@ synthetic final class<null>  TKt$specializedSam$1 {
     // source: 't.kt'
     static <null> method <clinit>(): void
     <null> method <init>(): void
-    public synthetic bridge <null> method get(): java.lang.Object
-    public final <null> method get(): java.lang.String
+    public final <null> method get(): java.lang.Object
     enclosing method TKt.specializedSam()Ljava/lang/String;
     public final static field <null> INSTANCE: TKt$specializedSam$1
     inner (anonymous) class TKt$specializedSam$1

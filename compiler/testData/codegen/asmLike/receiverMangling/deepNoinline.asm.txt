@@ -19,16 +19,10 @@ final class DeepNoinlineKt$foo$1$1$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/fu
             5 $count: I
     }
 
-    public final void invoke(long $this$block) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
+            2 $this$block: J
             0 this: LDeepNoinlineKt$foo$1$1$1;
-            1 $this$block: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LDeepNoinlineKt$foo$1$1$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 
@@ -50,17 +44,11 @@ final class DeepNoinlineKt$foo$1$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/func
             4 $count: I
     }
 
-    public final void invoke(long $this$block) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
-            3 z: Z
+            2 $this$block: J
+            4 z: Z
             0 this: LDeepNoinlineKt$foo$1$1;
-            1 $this$block: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LDeepNoinlineKt$foo$1$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 
@@ -79,17 +67,11 @@ final class DeepNoinlineKt$foo$1 : kotlin/jvm/internal/Lambda, kotlin/jvm/functi
             3 $count: I
     }
 
-    public final void invoke(long $this$block) {
+    public final java.lang.Object invoke(java.lang.Object p0) {
         Local variables:
-            3 y: Z
+            2 $this$block: J
+            4 y: Z
             0 this: LDeepNoinlineKt$foo$1;
-            1 $this$block: J
-    }
-
-    public java.lang.Object invoke(java.lang.Object p1) {
-        Local variables:
-            0 this: LDeepNoinlineKt$foo$1;
-            1 p1: Ljava/lang/Object;
     }
 }
 
