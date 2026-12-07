@@ -278,6 +278,9 @@ internal class FunctionReferenceLowering(private val context: JvmBackendContext)
                 // We don't really perform any type substitutions within class body
                 // (it's all fine as soon as we have required generic signatures and don't fail anywhere).
                 // NB this would no longer matter if we generate SAM wrapper classes as synthetic.
+                // These parameters exist only for that signature. [IrClass.typeConstructorParameters] ignores
+                // them on nested local classes: the frontend already captured the real enclosing type
+                // parameters, and counting the SAM ones as well fails codegen (KT-87650).
                 typeParameters = createFakeFormalTypeParameters(samInterface.typeParameters, this)
             }
             createThisReceiverParameter()

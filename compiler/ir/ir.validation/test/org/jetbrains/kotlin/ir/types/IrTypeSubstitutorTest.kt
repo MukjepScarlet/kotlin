@@ -195,6 +195,37 @@ class IrTypeSubstitutorTest {
     }
 
     /**
+     * ```
+     * fun <T> foo() {
+     *     object { // anonymous class, with JVM SAM-signature type parameters A, B
+     *         fun bar() {
+     *             class Local
+     *         }
+     *     }
+     * }
+     * ```
+     *
+     * Anonymous classes do not capture type parameters. Formal type parameters added to a SAM lambda
+     * class for its JVM signature must not become captured type parameters of a nested local class
+     * either: the frontend type of `Local` carries the enclosing function's type arguments, and
+     * mixing in the SAM parameters makes those counts disagree (KT-87650).
+     */
+    @Test
+    fun `local class inside an anonymous class does not capture the anonymous class type parameters`() {
+        val outer = buildGenericFunction()
+        val anonymous = buildLocalClass(SpecialNames.NO_NAME_PROVIDED, parent = outer).apply {
+            addTypeParameter("A", TestIrBuiltins.anyNType)
+            addTypeParameter("B", TestIrBuiltins.anyNType)
+            createThisReceiverParameter()
+        }
+        val member = anonymous.addMemberFunction()
+        val local = buildLocalClass(Name.identifier("Local"), parent = member)
+
+        assertEquals(listOf("A", "B"), anonymous.typeConstructorParameters.map { it.name.asString() }.toList())
+        assertEquals(emptyList<String>(), local.typeConstructorParameters.map { it.name.asString() }.toList())
+    }
+
+    /**
      * `Local<Int, String, Boolean>`: the type as it stays after a lowering has moved the class to a declaration
      * with fewer type parameters to capture.
      */

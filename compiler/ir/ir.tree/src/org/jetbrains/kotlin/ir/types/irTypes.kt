@@ -206,7 +206,16 @@ val IrClass.typeConstructorParameters: Sequence<IrTypeParameter>
                 else ->
                     parent
             }
-        }.flatMap { it.typeParameters }
+        }.flatMap { container ->
+            // Anonymous classes have no type parameters in the language. The JVM backend still adds
+            // formal ones to a SAM lambda class so its generic signature matches the SAM interface
+            // (FunctionReferenceLowering.createFakeFormalTypeParameters). Those must not become
+            // captured type parameters of a nested local class: the frontend type already carries the
+            // enclosing function's type arguments, and counting the SAM parameters as well makes the
+            // counts disagree (KT-87650). The anonymous class itself still reports its own parameters.
+            if (container !== this && container is IrClass && container.isAnonymousObject) emptySequence()
+            else container.typeParameters.asSequence()
+        }
 
 fun IrClassifierSymbol.typeWithParameters(parameters: List<IrTypeParameter>): IrSimpleType =
     typeWith(parameters.map { it.defaultType })
