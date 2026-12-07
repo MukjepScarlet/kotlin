@@ -1,7 +1,10 @@
 // CHECK_BYTECODE_TEXT
-// 2 invoke\(
+// 0 INVOKEINTERFACE
+// 0 INVOKEDYNAMIC
 
-// After KT-84115 no `invoke` should left
+// KT-84115: a directly invoked SAM is inlined, so the call is neither an
+// interface call nor an invokedynamic. FunInterface1.invoke remains as a
+// declaration only.
 
 fun interface FunInterface1 {
     operator fun invoke(): String
