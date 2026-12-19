@@ -2,8 +2,8 @@
 // LANGUAGE: +WhenGuards
 
 // CHECK_BYTECODE_TEXT
-// 0 INVOKEDYNAMIC typeSwitch
-// 2 INSTANCEOF
+// 1 INVOKEDYNAMIC typeSwitch
+// 0 INSTANCEOF
 
 fun test(b: Any) : String {
     return when (b) {

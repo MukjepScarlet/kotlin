@@ -2,8 +2,8 @@
 // LANGUAGE: +WhenGuards
 
 // CHECK_BYTECODE_TEXT
-// 1 INVOKEDYNAMIC typeSwitch
-// 2 INSTANCEOF
+// 2 INVOKEDYNAMIC typeSwitch
+// 0 INSTANCEOF
 
 fun test(a: Any, b: Any) : String {
     val res1 =  when (b) {
